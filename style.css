@@ -1,0 +1,269 @@
+
+/* ==========================================
+   MY MAGICAL ORANGE LILY GARDEN
+   Complete CSS
+========================================== */
+
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    position: relative;
+    background: #fcecf2;
+}
+
+
+/* 2. WEBCAM VIDEO */
+
+#video {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scaleX(-1);
+
+    z-index: 1;
+
+    background: #fcecf2;
+}
+
+
+/* 3. FLOWER CANVAS */
+
+#garden {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* 4. TITLE SECTION */
+
+.title {
+    position: fixed;
+
+    top: 25px;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 5;
+
+    padding: 10px 20px;
+
+    pointer-events: none;
+}
+
+
+/* Main Heading */
+
+.title h1 {
+    color: #ffe0f0;
+
+    font-size: clamp(25px, 4vw, 42px);
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 2px 5px rgba(90, 35, 65, 0.65),
+        0 0 15px rgba(255, 180, 220, 0.5);
+
+    margin-bottom: 10px;
+}
+
+
+/* Subtitle */
+
+.title p {
+    color: #ffffff;
+
+    font-size: clamp(13px, 2vw, 18px);
+
+    font-weight: 500;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.7);
+
+    margin-bottom: 12px;
+}
+
+
+/* 5. GESTURE STATUS */
+
+#status {
+    display: inline-block;
+
+    color: #ffe0f0;
+
+    font-size: clamp(13px, 1.8vw, 17px);
+
+    font-weight: 700;
+
+    padding: 10px 22px;
+
+    border-radius: 30px;
+
+    background: rgba(100, 40, 75, 0.35);
+
+    border: 1px solid rgba(255, 220, 240, 0.4);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.6);
+
+    box-shadow:
+        0 4px 15px rgba(80, 20, 60, 0.15);
+}
+
+
+/* 6. BOTTOM INSTRUCTION */
+
+.instruction {
+    position: fixed;
+
+    bottom: 25px;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    font-size: clamp(13px, 2vw, 17px);
+
+    font-weight: 600;
+
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.8);
+
+    z-index: 5;
+
+    padding: 10px;
+
+    pointer-events: none;
+}
+
+
+/* 7. FLOWER ANIMATION EFFECTS */
+
+@keyframes softGlow {
+
+    0% {
+        filter: drop-shadow(
+            0 0 5px rgba(255, 170, 100, 0.2)
+        );
+    }
+
+    50% {
+        filter: drop-shadow(
+            0 0 15px rgba(255, 170, 100, 0.6)
+        );
+    }
+
+    100% {
+        filter: drop-shadow(
+            0 0 5px rgba(255, 170, 100, 0.2)
+        );
+    }
+
+}
+
+
+/* 8. RESPONSIVE DESIGN - TABLET */
+
+@media screen and (max-width: 768px) {
+
+    .title {
+        top: 15px;
+    }
+
+    .title h1 {
+        font-size: 27px;
+    }
+
+    .title p {
+        font-size: 14px;
+    }
+
+    .instruction {
+        bottom: 15px;
+    }
+
+}
+
+
+/* 9. RESPONSIVE DESIGN - MOBILE */
+
+@media screen and (max-width: 480px) {
+
+    .title {
+        top: 12px;
+        padding: 8px;
+    }
+
+    .title h1 {
+        font-size: 23px;
+    }
+
+    .title p {
+        font-size: 12px;
+    }
+
+    #status {
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+
+    .instruction {
+        bottom: 10px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* 10. CAMERA BACKGROUND */
+
+video,
+canvas {
+    display: block;
+}
+
+
+/* END OF CSS */
