@@ -301,3 +301,64 @@ camera.start()
         console.error(error);
         statusText.textContent = "Camera could not start.";
     });
+// PHOTO CAPTURE FEATURE
+
+const captureBtn = document.getElementById("captureBtn");
+
+captureBtn.addEventListener("click", function () {
+
+  const video = document.getElementById("video");
+  const garden = document.getElementById("garden");
+
+  if (!video || !garden || video.readyState < 2) {
+    alert("Please turn on your camera first!");
+    return;
+  }
+
+  // Create photo canvas
+  const photoCanvas = document.createElement("canvas");
+
+  photoCanvas.width = video.videoWidth;
+  photoCanvas.height = video.videoHeight;
+
+  const photoCtx = photoCanvas.getContext("2d");
+
+  // Draw mirrored webcam image
+  photoCtx.save();
+  photoCtx.translate(photoCanvas.width, 0);
+  photoCtx.scale(-1, 1);
+
+  photoCtx.drawImage(
+    video,
+    0,
+    0,
+    photoCanvas.width,
+    photoCanvas.height
+  );
+
+  photoCtx.restore();
+
+  // Draw AR flowers on top
+  photoCtx.drawImage(
+    garden,
+    0,
+    0,
+    photoCanvas.width,
+    photoCanvas.height
+  );
+
+  // Download photo
+  const link = document.createElement("a");
+
+  link.download = "Orange-Lily-AR-Photo.png";
+  link.href = photoCanvas.toDataURL("image/png");
+
+  link.click();
+
+  captureBtn.textContent = "✨ Photo Saved!";
+
+  setTimeout(() => {
+    captureBtn.textContent = "📸 Take Photo";
+  }, 2000);
+
+});

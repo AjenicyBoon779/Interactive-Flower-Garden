@@ -264,6 +264,26 @@ video,
 canvas {
     display: block;
 }
+#captureBtn {
+  display: block;
+  margin: 15px auto;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff9aaf, #e76d8b);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 12px #0002;
+}
 
+#captureBtn:hover {
+  transform: scale(1.05);
+}
+
+#captureBtn:active {
+  transform: scale(0.96);
+}
 
 /* END OF CSS */
