@@ -4,32 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Flower Garden</title>
+  <title>Orange Lily AR Garden</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="title">
-    <h1>My Magical Garden 🌸</h1>
-    <p>Move your hands and let the flowers bloom.</p>
-    <div id="status">Waiting for your hand...</div>
-  </div>
+  <main class="app">
+    <h1>Orange Lily AR 🌺</h1>
+    <p class="subtitle">Make flowers bloom with your hands</p>
 
-  <video id="video" autoplay playsinline></video>
-  <<canvas
-  <button id="captureBtn">
-  📸 Take Photo
-</button> id="garden"></canvas>
+    <div id="status">Starting camera...</div>
 
-<div id="status">
-    Show your hand to the camera
-</div>
+    <div class="camera-area">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="garden" width="640" height="480"></canvas>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <button id="captureBtn">📸 Take Photo</button>
+    <button id="recordBtn">🔴 Start Recording</button>
+<p id="recordStatus"></p>
+    <p id="photoStatus">Show your hands and enjoy your garden ✨</p>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <div class="instructions">
+      <span>🖐 Open palm — Big Lily</span>
+      <span>☝️ Index finger — Mini Lilies</span>
+      <span>✊ Fist — Lily Bud</span>
+    </div>
+  </main>
 
-<script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
